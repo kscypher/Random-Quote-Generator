@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Random Quote Generator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #1d2671, #c33764);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 520px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    #quote {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin: 25px 0 10px;
+      min-height: 70px;
+    }
+
+    #author {
+      font-size: 1rem;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    button {
+      padding: 12px 28px;
+      margin-top: 25px;
+      border: none;
+      border-radius: 30px;
+      background: #ffffff;
+      color: #c33764;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✨ AI Random Quote Generator</h1>
+
+    <div id="quote">Click the button to generate an AI-powered quote.</div>
+    <div id="author"></div>
+
+    <button onclick="generateQuote()">Generate Quote</button>
+  </div>
+
+  <script>
+    /*
+      CodePen-safe AI-style quotes
+      Quote + Great Personality
+    */
+
+    const quotes = [
+  { text: "Be yourself; everyone else is already taken.", author: "Oscar Wilde" },
+  { text: "Stay hungry, stay foolish.", author: "Steve Jobs" },
+  { text: "In the middle of difficulty lies opportunity.", author: "Albert Einstein" },
+  { text: "Imagination is more important than knowledge.", author: "Albert Einstein" },
+  { text: "Success is not final, failure is not fatal.", author: "Winston Churchill" },
+  { text: "History will be kind to me for I intend to write it.", author: "Winston Churchill" },
+  { text: "The future belongs to those who prepare for it today.", author: "Malcolm X" },
+  { text: "Education is the passport to the future.", author: "Malcolm X" },
+  { text: "I have a dream.", author: "Martin Luther King Jr." },
+  { text: "Injustice anywhere is a threat to justice everywhere.", author: "Martin Luther King Jr." },
+  { text: "An eye for an eye will only make the whole world blind.", author: "Mahatma Gandhi" },
+  { text: "Be the change that you wish to see in the world.", author: "Mahatma Gandhi" },
+  { text: "Do what you can, with what you have, where you are.", author: "Theodore Roosevelt" },
+  { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+  { text: "Life is what happens when you're busy making other plans.", author: "John Lennon" },
+  { text: "You miss 100% of the shots you don't take.", author: "Wayne Gretzky" },
+  { text: "The only thing we have to fear is fear itself.", author: "Franklin D. Roosevelt" },
+  { text: "That's one small step for man, one giant leap for mankind.", author: "Neil Armstrong" },
+  { text: "The purpose of our lives is to be happy.", author: "Dalai Lama" },
+  { text: "Turn your wounds into wisdom.", author: "Oprah Winfrey" },
+  { text: "Not all those who wander are lost.", author: "J. R. R. Tolkien" },
+  { text: "It does not do to dwell on dreams and forget to live.", author: "J. K. Rowling" },
+  { text: "Forty million people lost their jobs. That’s not a statistic—that’s a crisis.", author: "Barack Obama" },
+  { text: "Change will not come if we wait for some other person.", author: "Barack Obama" },
+  { text: "I am not a product of my circumstances.", author: "Stephen Covey" },
+  { text: "The best way to predict the future is to invent it.", author: "Alan Kay" },
+  { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds" },
+  { text: "Whether you think you can or you think you can't, you're right.", author: "Henry Ford" },
+  { text: "Simplicity is the ultimate sophistication.", author: "Leonardo da Vinci" },
+  { text: "Judge a man by his questions rather than his answers.", author: "Voltaire" },
+  { text: "Man is condemned to be free.", author: "Jean-Paul Sartre" },
+  { text: "Hell is other people.", author: "Jean-Paul Sartre" },
+  { text: "The unexamined life is not worth living.", author: "Socrates" },
+  { text: "I think, therefore I am.", author: "René Descartes" },
+  { text: "Knowledge speaks, but wisdom listens.", author: "Jimi Hendrix" },
+  { text: "I’m not afraid of dying, I’m afraid of not trying.", author: "Eminem" },
+  { text: "The truth is you don’t know what is going to happen tomorrow.", author: "Eminem" },
+  { text: "I make music for the streets.", author: "Yo Yo Honey Singh" },
+  { text: "Success comes from consistency.", author: "Yo Yo Honey Singh" },
+  { text: "I’m not a businessman; I’m a business, man.", author: "Jay-Z" },
+  { text: "To succeed, you have to believe in something with such passion.", author: "Howard Schultz" },
+  { text: "Your time is limited, so don’t waste it living someone else’s life.", author: "Steve Jobs" },
+  { text: "Fall seven times and stand up eight.", author: "Japanese Proverb" },
+  { text: "Dream big and dare to fail.", author: "Norman Vaughan" },
+  { text: "The journey of a thousand miles begins with one step.", author: "Lao Tzu" },
+  { text: "Act as if what you do makes a difference.", author: "William James" },
+  { text: "Creativity is intelligence having fun.", author: "Albert Einstein" },
+  { text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+  { text: "If you’re going through hell, keep going.", author: "Winston Churchill" },
+  { text: "Music is a world within itself.", author: "Stevie Wonder" },
+  { text: "I speak to everyone in the same way.", author: "Princess Diana" },
+  { text: "One child, one teacher, one book can change the world.", author: "Malala Yousafzai" },
+  { text: "I do not agree with what you have to say, but I’ll defend your right to say it.", author: "Voltaire" },
+  { text: "We are what we repeatedly do.", author: "Aristotle" },
+  { text: "The only true wisdom is in knowing you know nothing.", author: "Socrates" },
+  { text: "Without music, life would be a mistake.", author: "Friedrich Nietzsche" },
+  { text: "He who has a why to live can bear almost any how.", author: "Friedrich Nietzsche" },
+  { text: "Power tends to corrupt, and absolute power corrupts absolutely.", author: "Lord Acton" },
+  { text: "The arc of the moral universe is long, but it bends toward justice.", author: "Martin Luther King Jr." },
+  { text: "Those who cannot remember the past are condemned to repeat it.", author: "George Santayana" },
+  { text: "War is not a solution.", author: "Albert Einstein" },
+  { text: "Peace cannot be kept by force.", author: "Albert Einstein" },
+  { text: "Justice delayed is justice denied.", author: "William E. Gladstone" },
+  { text: "Great minds discuss ideas.", author: "Eleanor Roosevelt" }
+];
+
+    function generateQuote() {
+      const quoteDiv = document.getElementById("quote");
+      const authorDiv = document.getElementById("author");
+
+      quoteDiv.textContent = "Generating quote...";
+      authorDiv.textContent = "";
+
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        quoteDiv.textContent = `“${quotes[randomIndex].text}”`;
+        authorDiv.textContent = `— ${quotes[randomIndex].author}`;
+      }, 600);
+    }
+  </script>
+</body>
+</html>
